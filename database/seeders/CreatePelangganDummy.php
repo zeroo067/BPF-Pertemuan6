@@ -15,7 +15,7 @@ class CreatePelangganDummy extends Seeder
      */
     public function run(): void
     {
-        $faker = \Faker\Factory::create('id_ID');
+        $faker = \Faker\Factory::create();
 
         foreach (range(1, 100) as $index) {
             DB::table('pelanggan')->insert([

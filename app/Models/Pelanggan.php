@@ -28,4 +28,19 @@ class Pelanggan extends Model
         }
         return $query;
     }
+
+    public function scopeSearch(Builder $query, $request, array $searchableColumns): Builder
+{
+    if ($request->filled('search')) {
+        $keyword = $request->input('search');
+
+        $query->where(function ($q) use ($searchableColumns, $keyword) {
+            foreach ($searchableColumns as $column) {
+                $q->orWhere($column, 'like', "%{$keyword}%");
+            }
+        });
+    }
+
+    return $query;
+}
 }
